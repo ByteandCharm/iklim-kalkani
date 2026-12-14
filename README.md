@@ -62,3 +62,15 @@ cd frontend && npm run build   # dist/ klasörü oluşur
 ## 🛠️ Teknoloji
 React + TypeScript + Tailwind CSS v4 + Vite (frontend) · Leaflet (harita) ·
 FastAPI + Uvicorn (backend) · Open-Meteo (canlı hava, anahtarsız, ücretsiz)
+
+## 👥 Ekip
+
+| Üye | Rolü |
+|---|---|
+| **Ömür Cem** | Site görünüşü: renkler, butonlar, telefon uyumu, grafikler |
+| **Muhammet Can** | Harita ve gerçek veriler; kaynak ve tarih bilgisi |
+| **Efe ali** | Puan hesabı, uyarılar, simülatör ve yapay zekâ önerileri; sunumu hazırladı |
+
+## 🌐 Canlı site
+https://byteandcharm.github.io/iklim-kalkani/ — `main` dalına her push'ta GitHub Actions
+frontend'i derleyip Pages'e yayınlar (`.github/workflows/pages.yml`).
