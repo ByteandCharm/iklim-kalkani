@@ -1,0 +1,15 @@
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Ortamlar
+.venv/
+env/
+.env
+
+# Geçici
+.DS_Store
+*.log
