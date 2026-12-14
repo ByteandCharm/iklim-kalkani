@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --forest: #0b3d2e;
+  --forest-2: #0e5c44;
+  --emerald: #10b981;
+}
+
+html, body, #root { height: 100%; }
+body { font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+.leaflet-container { background: #06281e; font-family: inherit; }
+/* Harita yeşil alanları koyu maviye çevrilir (SVG filtresi App içinde tanımlı #ik-plantoblue).
+   Koyu temada ayrıca karartma uygulanır. Sadece döşeme katmanı etkilenir, işaretçiler etkilenmez. */
+.leaflet-tile-pane { filter: url("#ik-plantoblue"); }
+.ik-dark-tiles .leaflet-tile-pane { filter: url("#ik-plantoblue") brightness(0.55) saturate(0.75); }
+.leaflet-control-attribution { font-size: 9px !important; opacity: .75; }
+.leaflet-tooltip.ik-tooltip {
+  background: rgba(6, 40, 30, .92) !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  color: #fff !important;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  padding: 6px 10px;
+}
+.leaflet-tooltip.ik-tooltip:before { display: none; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(.6); opacity: .8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
+
+@keyframes slide-in-right {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.slide-in { animation: slide-in-right .25s ease-out; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in .2s ease-out; }
+
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgba(16,185,129,.45); border-radius: 999px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+
+input[type="range"] { accent-color: #10b981; }
